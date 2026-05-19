@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'features/auth/screens/login_screen.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  runApp(const GateGuardApp());
+void main() {
+  runApp(const ProviderScope(child: GateGuardApp()));
 }
 
 class GateGuardApp extends StatelessWidget {
@@ -11,20 +12,19 @@ class GateGuardApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'GateGuard',
+      title: 'GateGuard Parent',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0EA5E9)),
-        useMaterial3: true,
+      theme: ThemeData.dark().copyWith(
+        scaffoldBackgroundColor: const Color(0xFF060A12),
       ),
-      home: const Scaffold(
-        body: Center(
-          child: Text(
-            'GateGuard — Parent App',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+      home: const LoginScreen(),
+      routes: {
+        '/home': (_) => const Scaffold(
+          body: Center(
+            child: Text('Home — Week 4', style: TextStyle(color: Colors.white)),
           ),
         ),
-      ),
+      },
     );
   }
 }

@@ -19,6 +19,12 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+
+            'name' => 'amanda',
+            'email' => 'amandabrewer2146@gmail.com',
+
+            'name' => 'jemimah',
+            'email' => 'jemmymims9@gmail.com',
         ]);
     }
 }

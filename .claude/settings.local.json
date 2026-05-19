@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem \"c:\\\\Users\\\\cessi\\\\Documents\\\\Projects\\\\gateguard\\\\gateguard_backend\\\\database\\\\migrations\" | Where-Object { $_.Name -match \"job\" })"
+    ]
+  }
+}
